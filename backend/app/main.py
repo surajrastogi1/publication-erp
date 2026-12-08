@@ -1,5 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Depends
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import get_db
 
 app = FastAPI(title="Publication ERP API", version="0.1.0")
 
@@ -12,6 +16,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/api/health")
+@app.get("/")
 def health_check():
     return {"status": "ok", "service": "publication-erp-backend"}
+
+@app.get("/api/health_db")
+def health_check_db(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {"status": "ok", "database": "connected"}
