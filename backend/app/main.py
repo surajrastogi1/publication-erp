@@ -7,6 +7,7 @@ from app.database import get_db
 from app.routers import publications
 from app.routers import distributors
 from app.routers import series
+from app.routers import book
 
 app = FastAPI(title="Publication ERP API", version="0.1.0")
 
@@ -22,6 +23,7 @@ app.add_middleware(
 app.include_router(publications.router)
 app.include_router(distributors.router)
 app.include_router(series.router)
+app.include_router(book.router)
 
 @app.get("/")
 def health_check():
