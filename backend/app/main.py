@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import get_db
-from app.routers import book, distributors, pricing, publications, series
+from app.routers import book, distributors, pricing, publications, series, pdf_bills
 
 app = FastAPI(title="Publication ERP API", version="0.1.0")
 
@@ -22,6 +22,7 @@ app.include_router(distributors.router)
 app.include_router(series.router)
 app.include_router(book.router)
 app.include_router(pricing.router)
+app.include_router(pdf_bills.router)
 
 @app.get("/")
 def health_check():
